@@ -1,0 +1,613 @@
+.home-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+/* =========================================================
+   1. BANNER HERO (NO MUSIC NO LIFE)
+   ========================================================= */
+.home-hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 240px;
+    border-radius: 20px;
+    background-color: #0d0f17;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.home-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(13, 15, 23, 0.94) 0%,
+        rgba(13, 15, 23, 0.62) 55%,
+        rgba(13, 15, 23, 0.45) 100%
+    );
+    z-index: 1;
+}
+
+.home-hero-conteudo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 26px 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.home-hero-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.home-hero-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #60a5fa;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.home-hero-textos h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    margin: 0;
+}
+
+.home-hero-textos p {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+/* =========================================================
+   2. BARRA DE BUSCA E BOTÃO (ADMIN E USUÁRIO)
+   ========================================================= */
+.home-hero-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.home-hero-acoes .busca-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.home-hero-acoes .busca-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 270px;
+}
+
+.home-hero-acoes .busca-input-wrapper img.busca-icone-svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px !important;
+    height: 15px !important;
+    max-width: 15px !important;
+    max-height: 15px !important;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.65;
+    filter: brightness(0) invert(0.8);
+}
+
+.home-hero-acoes .busca-input-wrapper input {
+    width: 100% !important;
+    background: rgba(20, 23, 38, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 10px 16px 10px 40px !important;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.home-hero-acoes .busca-input-wrapper input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.35);
+    background: rgba(13, 15, 23, 0.98);
+    outline: none;
+}
+
+.home-hero-acoes .busca-form > button[type="submit"] {
+    position: static !important;
+    transform: none !important;
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    z-index: 2;
+}
+
+.btn-adicionar-musica {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+}
+
+/* =========================================================
+   3. BANNER DESTAQUE DO CATÁLOGO
+   ========================================================= */
+.banner-destaque {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.banner-destaque-bg {
+    position: absolute;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) brightness(0.35);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.banner-destaque-capa {
+    position: relative;
+    z-index: 1;
+    width: 165px;
+    height: 165px;
+    min-width: 165px;
+    border-radius: 14px;
+    object-fit: cover;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: transform 0.25s ease;
+}
+
+.banner-destaque-capa:hover {
+    transform: scale(1.03);
+}
+
+.banner-destaque-info {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.banner-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #93c5fd;
+}
+
+.banner-destaque-info h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+}
+
+.banner-destaque-info p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.banner-generos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.banner-generos span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.banner-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.banner-acoes .btn-primario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+
+.btn-banner-secundario {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-banner-secundario:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================
+   4. GRID DE CARDS DE MÚSICA
+   ========================================================= */
+.musicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.musica-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.musica-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+.musica-card.tocando-agora {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary), 0 12px 26px rgba(59, 130, 246, 0.2);
+}
+
+.musica-capa-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    cursor: pointer;
+    background: #141726;
+}
+
+.musica-capa-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.musica-card:hover .musica-capa-wrapper img {
+    transform: scale(1.05);
+}
+
+.musica-play-flutuante {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.2s ease;
+}
+
+.musica-card:hover .musica-play-flutuante,
+.musica-card.tocando-agora .musica-play-flutuante {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.musica-card-corpo {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.musica-card-corpo h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.musica-card-corpo h3:hover {
+    color: #93c5fd;
+}
+
+.musica-artista {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.musica-generos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.musica-generos span {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #cbd5e1;
+}
+
+.musica-generos .badge-mp3 {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    font-weight: 700;
+}
+
+.musica-rodape {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.musica-rodape-acoes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* =========================================================
+   5. MODAL ADICIONAR / EDITAR MÚSICA
+   ========================================================= */
+.modal-musica-form {
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-form-header h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.modal-form-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.modal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.modal-musica-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.modal-musica-form input[type="file"] {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.modal-musica-form input[type="file"]::file-selector-button {
+    background: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-right: 12px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-musica-form input[type="file"]::file-selector-button:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.checkbox-remover-audio {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px !important;
+    font-size: 0.82rem !important;
+    color: #fca5a5 !important;
+    cursor: pointer;
+}
+
+.modal-form-generos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-form-generos > span {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.modal-generos-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.modal-generos-lista button {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-generos-lista button.ativo {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.modal-form-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* =========================================================
+   6. TOAST E RESPONSIVIDADE
+   ========================================================= */
+.toast-notificacao {
+    position: fixed;
+    top: 82px;
+    right: 24px;
+    z-index: 1200;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    background: rgba(20, 23, 38, 0.95);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.toast-notificacao.erro {
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+}
+
+@media (max-width: 920px) {
+    .home-hero-banner {
+        min-height: 200px;
+    }
+
+    .home-hero-conteudo {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        gap: 16px;
+    }
+
+    .home-hero-acoes,
+    .home-hero-acoes .busca-form {
+        width: 100%;
+    }
+
+    .home-hero-acoes .busca-input-wrapper {
+        flex: 1;
+        width: auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .banner-destaque {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .banner-destaque-capa {
+        width: 130px;
+        height: 130px;
+        min-width: 130px;
+    }
+
+    .modal-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .musicas-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .musicas-grid {
+        grid-template-columns: 1fr;
+    }
+}
